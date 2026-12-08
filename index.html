@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunghee Lee 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&family=Noto+Sans+Display:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Pretendard: SIL Open Font License 1.1, Copyright (c) 2021 Kil Hyung-jin */
+/* 레이아웃: 시간 순서로 내려가는 여섯 챕터. 왼쪽 정렬 본문 한 단 + 오른쪽 여백에 가는 선으로 단 메모.
+   완전히 검은 밤하늘. 작은 흰 빛이 마우스를 따라오고, 클릭한 자리에는 별이 반짝인 뒤 작게 남는다. */
+:root{
+  color-scheme: dark;
+  --paper:#000000;
+  --ink:#F3F3F1;
+  --muted:#9B9EA1;
+  --line:#2C2E30;
+  --blue:#FFFFFF;
+  --blue-rgb:255,255,255;
+  --pill:#1F2123;
+  --display:'Noto Sans KR',system-ui,sans-serif;
+  --body:'Noto Sans KR',system-ui,sans-serif;
+  --gutter:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  overflow-x:clip;margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:16.5px;line-height:1.75;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+/* 종이 질감 */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:5;display:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:var(--ink);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.28;letter-spacing:-0.02em}
+p{margin:0}
+
+/* 마우스를 따라오는 작은 빛, 클릭하면 반짝이는 별 */
+#glow{
+  position:fixed;left:0;top:0;width:170px;height:170px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(255,255,255,.2) 0%,rgba(255,255,255,.08) 40%,rgba(255,255,255,0) 70%);
+  filter:blur(8px);opacity:0;transition:opacity .5s;will-change:transform;
+}
+.star{position:fixed;width:0;height:0;pointer-events:none;z-index:4;animation:twinkle .95s ease-out forwards}
+.star::before,.star::after{content:"";position:absolute;left:0;top:0;background:radial-gradient(ellipse at center,#fff 0%,rgba(255,255,255,.65) 18%,rgba(255,255,255,0) 70%)}
+.star::before{width:50px;height:2px;margin:-1px 0 0 -25px;filter:blur(1px)}
+.star::after{width:2px;height:50px;margin:-25px 0 0 -1px;filter:blur(1px)}
+.star i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 16px 5.5px rgba(255,255,255,.75),0 0 44.5px 9px rgba(255,255,255,.25);filter:blur(2px)}
+@keyframes twinkle{0%{transform:scale(0) rotate(-12deg);opacity:1}35%{transform:scale(1.1) rotate(0);opacity:1}100%{transform:scale(.25) rotate(14deg);opacity:0}}
+.spark{position:fixed;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.9);pointer-events:none;z-index:4;animation:spark .9s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.left-star{position:absolute;width:2px;height:2px;margin:-1px 0 0 -1px;border-radius:50%;background:#fff;opacity:.6;box-shadow:0 0 5px rgba(255,255,255,.9);pointer-events:none;z-index:0}
+@media (hover:none){#glow{display:none}}
+
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 var(--gutter)}
+
+/* 상단 */
+.top{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--ink)}
+.top .who{font-weight:800}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.top nav a{text-decoration:none;font-size:14.5px}
+.top nav a:hover{text-decoration:underline}
+
+/* 본문 + 메모 격자 */
+.row{display:grid;grid-template-columns:minmax(0,640px) minmax(0,250px);gap:32px 80px;align-items:start}
+.row > .main{display:flex;flex-direction:column;gap:20px}
+@media (max-width:860px){.row{grid-template-columns:minmax(0,1fr)}}
+
+/* 랜딩: 세 화면. (1) 아카데미와 이름 (2) 별 이야기 (3) 챕터로 가는 별 여섯 개. 내려가면 차례로 나타난다 */
+.land{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:44px 0}
+.land-name .label{font-family:'Noto Sans KR',sans-serif;font-size:clamp(16px,1.9vw,23px);font-weight:100;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.35)}
+.land-name h1{margin-top:clamp(36px,6vw,72px);font-family:'Noto Sans Display','Noto Sans KR',sans-serif;font-size:clamp(64px,13.5vw,176px);font-weight:100;letter-spacing:-0.045em;line-height:1.02}
+
+/* 첫 화면의 두 갈래 */
+.doors{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:14px clamp(28px,5vw,64px);margin-top:clamp(40px,7vh,84px)}
+.door{display:inline-flex;align-items:center;gap:14px;text-decoration:none;font-family:'Noto Sans KR',sans-serif;font-size:clamp(19px,2.1vw,27px);font-weight:100;letter-spacing:-0.02em;color:rgba(243,243,241,.72);padding:8px 2px 10px;border-bottom:1px solid rgba(255,255,255,.28);transition:color .25s,border-color .25s}
+.door .orb{width:14px;height:14px;flex:none;opacity:.7;transition:opacity .25s,transform .35s}
+.door:hover,.door:focus-visible{color:#fff;border-color:#fff}
+.door:hover .orb,.door:focus-visible .orb{opacity:1;transform:scale(1.5)}
+.door-hint{position:relative;z-index:1;margin:14px 0 0;font-size:14px;font-weight:300;color:var(--muted);opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s;pointer-events:none}
+.doors:has(.door-about:hover)+.door-hint,.doors:has(.door-about:focus-visible)+.door-hint{opacity:1;transform:none}
+@media (hover:none){.door-hint{opacity:.85;transform:none}}
+.about-block{margin-top:clamp(48px,7vw,80px)}
+.about-block h3{font-size:15px;font-weight:300;color:var(--muted);margin:0 0 18px}
+.music{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.music li{padding:16px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:300}
+.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.album figure{margin:0}
+.album .ph{aspect-ratio:4/5;border:1px dashed rgba(243,243,241,.35);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.album img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block}
+.album figcaption{margin-top:10px;font-size:13.5px;color:var(--muted)}
+@media (max-width:700px){.album{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* About me: 첫 화면 위로 열리는 화면 */
+.about{position:fixed;inset:0;z-index:40;background:#000;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.about .sky{left:0;position:fixed}
+.about-in{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:44px var(--gutter) 120px;transform:translateY(18px);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+body.show-about{overflow:hidden}
+body.show-about .about{opacity:1;visibility:visible;transition:opacity .45s ease}
+body.show-about .about-in{transform:none}
+.about-top{display:flex;justify-content:space-between;gap:20px;margin:0;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.35);font-size:clamp(16px,1.9vw,23px);font-weight:300}
+.about-top a{text-decoration:none;color:rgba(243,243,241,.72);transition:color .2s}
+.about-top a:hover{color:#fff}
+.about h2{margin-top:clamp(36px,6vw,72px);font-size:clamp(44px,8vw,104px);font-weight:100;letter-spacing:-0.03em;line-height:1.05}
+.about-lead{margin:clamp(28px,4vw,48px) 0 0;max-width:900px;font-size:clamp(21px,2.6vw,32px);font-weight:300;line-height:1.5;letter-spacing:-0.015em}
+.about-fill{display:inline-block;border:1px dashed rgba(243,243,241,.6);color:var(--muted);padding:8px 16px;font-size:14.5px;font-weight:400;letter-spacing:0;line-height:1.5;border-radius:999px}
+.about-fill.sm{padding:2px 10px;font-size:12.5px;margin-left:6px}
+.about-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px 40px;margin:clamp(40px,6vw,64px) 0 0;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.65}
+.about-facts dt{font-size:12.5px;font-weight:300;color:var(--muted)}
+.about-facts dd{margin:4px 0 0}
+.about-text{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 40px;margin-top:clamp(40px,6vw,64px);max-width:940px}
+.about-text h3{font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;margin:0}
+.about-text p{margin:0 0 30px;color:rgba(243,243,241,.72);font-size:16px;line-height:1.9}
+@media (max-width:700px){.about-text{grid-template-columns:1fr}.about-text h3{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){.about,.about-in{transition:none}}
+
+.step strong,.ch-head .num,.about-top,.about h2,.rail a span{font-family:'Inter','Noto Sans KR',sans-serif}
+
+.prose > p,.ch-head .desc,.fig figcaption,.album figcaption,.prose > p.cap{font-weight:300}
+.prose > p{line-height:30px}
+.prose > p.lead{font-weight:300}
+dl.meta.end dt{font-weight:300;font-size:12.5px}
+dl.meta.end dd{font-weight:400;font-size:14.5px;line-height:24px}
+.land-name{position:relative}
+.land-name > .label,.land-name > h1{position:relative;z-index:1}
+/* 첫 화면 배경: 옅은 별들과, 아래에서 올라오는 구름 같은 빛. 빛이 아래에 있어 시선이 내려간다 */
+.sky{position:absolute;left:calc(50% - 50vw);top:0;width:100vw;height:100%;pointer-events:none}
+/* 아래쪽 빛: 화면 너비 전체에 걸친 넓은 띠. 경계에서 가장 밝고 위아래로 서서히 사라진다 */
+.sky::before{content:"";position:absolute;left:0;width:100%;top:calc(100% - 50.5vh);height:95.2vh;
+  background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.03) 12%,rgba(255,255,255,.09) 32%,rgba(255,255,255,.17) 50%,rgba(255,255,255,.08) 74%,rgba(255,255,255,.02) 88%,rgba(255,255,255,0) 100%);
+  animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.65}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sky::before{animation:none}}
+.sky i{position:absolute;left:0;top:0;width:1.5px;height:1.5px;border-radius:50%}
+.sky i:first-child{box-shadow:33.1vw 17.3vh 0 0.5px rgba(255,255,255,0.27),80.8vw 12.3vh 0 0.5px rgba(255,255,255,0.28),50.7vw 7.3vh 0 0 rgba(255,255,255,0.44),25.1vw 52.5vh 0 0 rgba(255,255,255,0.62),13.9vw 23.6vh 0 0.5px rgba(255,255,255,0.51),7.9vw 55.5vh 0 0 rgba(255,255,255,0.69),6.5vw 79.5vh 0 0 rgba(255,255,255,0.44),53.9vw 54.2vh 0 0.5px rgba(255,255,255,0.62),19.3vw 55.2vh 0 0.5px rgba(255,255,255,0.33),11.4vw 66.7vh 0 0.5px rgba(255,255,255,0.28),21.8vw 63.9vh 0 0 rgba(255,255,255,0.60),46.7vw 85.3vh 0 0 rgba(255,255,255,0.38),78.3vw 65.5vh 0 0 rgba(255,255,255,0.29),30.8vw 47.6vh 0 0 rgba(255,255,255,0.58),29.6vw 90.3vh 0 0 rgba(255,255,255,0.48),17.8vw 34.1vh 0 0 rgba(255,255,255,0.44),94.4vw 10.8vh 0 0.5px rgba(255,255,255,0.51),86.0vw 31.6vh 0 0.5px rgba(255,255,255,0.41),49.7vw 74.1vh 0 0 rgba(255,255,255,0.63),92.7vw 45.7vh 0 0.5px rgba(255,255,255,0.28),72.2vw 31.2vh 0 0.5px rgba(255,255,255,0.70),80.9vw 29.0vh 0 0 rgba(255,255,255,0.65),35.3vw 86.8vh 0 0 rgba(255,255,255,0.33),13.2vw 9.2vh 0 0 rgba(255,255,255,0.31),25.8vw 38.4vh 0 0 rgba(255,255,255,0.29),45.1vw 52.4vh 0 0 rgba(255,255,255,0.62),84.9vw 28.5vh 0 0 rgba(255,255,255,0.69),67.5vw 37.5vh 0 0 rgba(255,255,255,0.32),18.9vw 24.4vh 0 0 rgba(255,255,255,0.26),81.8vw 20.0vh 0 0 rgba(255,255,255,0.25),42.2vw 36.5vh 0 0.5px rgba(255,255,255,0.39),14.0vw 79.6vh 0 0.5px rgba(255,255,255,0.54),73.0vw 44.2vh 0 0.5px rgba(255,255,255,0.61),39.7vw 39.1vh 0 0 rgba(255,255,255,0.47),40.4vw 20.8vh 0 0 rgba(255,255,255,0.45),12.6vw 56.9vh 0 0 rgba(255,255,255,0.25),16.5vw 12.9vh 0 0 rgba(255,255,255,0.53),8.8vw 22.3vh 0 0 rgba(255,255,255,0.32),26.2vw 34.6vh 0 0 rgba(255,255,255,0.46),13.1vw 46.9vh 0 0 rgba(255,255,255,0.47),31.9vw 16.7vh 0 0.5px rgba(255,255,255,0.40),27.4vw 76.9vh 0 0 rgba(255,255,255,0.48),21.7vw 87.8vh 0 0 rgba(255,255,255,0.32),54.1vw 6.4vh 0 0.5px rgba(255,255,255,0.38),63.7vw 12.0vh 0 0 rgba(255,255,255,0.48),89.2vw 35.3vh 0 0 rgba(255,255,255,0.49)}
+.sky i:last-child{box-shadow:76.8vw 33.0vh 0 0 rgba(255,255,255,0.85),77.7vw 70.7vh 0 0 rgba(255,255,255,0.92),80.6vw 69.1vh 0 0 rgba(255,255,255,0.68),49.3vw 68.3vh 0 0 rgba(255,255,255,0.92),47.3vw 21.0vh 0 0.5px rgba(255,255,255,0.98),44.9vw 86.5vh 0 0 rgba(255,255,255,0.98),37.0vw 23.4vh 0 0 rgba(255,255,255,0.79),34.4vw 46.5vh 0 0.5px rgba(255,255,255,0.94),48.0vw 61.5vh 0 0.5px rgba(255,255,255,0.63),65.4vw 84.1vh 0 0.5px rgba(255,255,255,0.90),47.9vw 19.7vh 0 0.5px rgba(255,255,255,0.73),78.9vw 89.5vh 0 0 rgba(255,255,255,0.79),73.4vw 11.5vh 0 0 rgba(255,255,255,0.67),14.2vw 17.3vh 0 0 rgba(255,255,255,0.92);animation:twinkle-bg 3.6s ease-in-out infinite alternate}
+/* 스크롤 표시: 작은 글자와, 빛이 아래로 흘러내리는 가는 선. 스크롤을 시작하면 사라진다 */
+.cue{position:absolute;left:50%;transform:translateX(-50%);bottom:0;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:13px;font-weight:300;letter-spacing:.04em;color:rgba(255,255,255,.7);transition:opacity .4s ease}
+/* 선은 화면 맨 아래까지 이어지고, 빛은 끊김 없이 계속 흘러내린다 */
+.cue i{display:block;width:1px;height:96px;
+  background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.18) 100%) 0 0/1px 96px repeat-y;
+  animation:cue 2.4s linear infinite}
+@keyframes cue{from{background-position:0 0}to{background-position:0 96px}}
+.scrolled .cue{opacity:0}
+@media (prefers-reduced-motion:reduce){.cue i{animation:none}}
+@keyframes twinkle-bg{from{opacity:.15}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sky i:last-child{animation:none}}
+.land-about{position:relative;z-index:1;justify-content:center;min-height:62vh;min-height:62svh}
+.land-about p{font-size:clamp(15px,1.75vw,22px);font-weight:100;line-height:1.75;max-width:46em}
+.land-steps{justify-content:center}
+.land-about .line{display:block}
+.js .land-about .fade-io{opacity:var(--o,0);transition:opacity .18s linear}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .land-steps .step{opacity:0;transition:opacity .5s ease}
+.js .land-steps.in .step{opacity:1}
+.land-steps .step:nth-child(2){transition-delay:.08s}.land-steps .step:nth-child(3){transition-delay:.16s}
+.land-steps .step:nth-child(4){transition-delay:.24s}.land-steps .step:nth-child(5){transition-delay:.32s}.land-steps .step:nth-child(6){transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){.js .reveal,.js .land-steps .step,.js .land-about .fade-io{opacity:1;transform:none;transition:none}}
+
+/* 단계별 별의 모습 (랜딩과 챕터 제목에서 같이 쓴다) */
+.orb{display:block;border-radius:50%;flex:none}
+.o1{background:radial-gradient(circle,rgba(255,255,255,.4) 0%,rgba(255,255,255,.2) 32%,rgba(255,255,255,.07) 55%,rgba(255,255,255,0) 70%)}
+.o2{background:radial-gradient(circle,rgba(255,255,255,.62) 0%,rgba(255,255,255,.34) 30%,rgba(255,255,255,.1) 54%,rgba(255,255,255,0) 70%)}
+.o3{background:radial-gradient(circle,rgba(255,255,255,.92) 0%,rgba(255,255,255,.5) 26%,rgba(255,255,255,.14) 52%,rgba(255,255,255,0) 70%)}
+.o4{background:radial-gradient(circle,#fff 0%,#fff 6.5%,rgba(255,255,255,.55) 24.6%,rgba(255,255,255,.12) 39.7%,rgba(255,255,255,0) 55.1%)}
+.o5{background:radial-gradient(circle,#fff 0%,#fff 9.6%,rgba(255,255,255,.5) 26%,rgba(255,255,255,.1) 40.6%,rgba(255,255,255,0) 52.3%)}
+.o6{background:radial-gradient(circle,#fff 0%,#fff 10.4%,rgba(255,255,255,.45) 28.4%,rgba(255,255,255,0) 47.9%)}
+
+.steps{--u:1;position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:4px}
+.steps::before{content:"";position:absolute;left:0;right:0;top:calc(20px + var(--u)*112px);height:1px;background:linear-gradient(90deg,rgba(255,255,255,.45),rgba(255,255,255,.45) 80%,rgba(255,255,255,.12))}
+.step{position:relative;display:flex;flex-direction:column-reverse;align-items:center;gap:0;text-decoration:none;border-radius:12px}
+.step .box{height:calc(var(--u)*240px);display:flex;align-items:center;justify-content:center}
+.step .orb{width:calc(var(--u)*var(--s)*1px);height:calc(var(--u)*var(--s)*1px);transition:transform .3s ease}
+.step:nth-child(1){--s:240}.step:nth-child(2){--s:136}.step:nth-child(3){--s:100}
+.step:nth-child(4){--s:76}.step:nth-child(5){--s:54}.step:nth-child(6){--s:34}
+.step .o1{filter:blur(12px)}.step .o2{filter:blur(8px)}.step .o3{filter:blur(5px)}.step .o4{filter:blur(3px)}.step .o5{filter:blur(2px)}.step .o6{filter:blur(1px)}
+.step:hover .orb,.step:focus-visible .orb{transform:scale(1.14)}
+.step strong{position:relative;z-index:1;margin-bottom:calc(var(--u)*-8px);font-size:14px;font-weight:300;line-height:20px;white-space:nowrap;color:rgba(255,255,255,.85)}
+@media (max-width:820px){.steps{--u:.62}}
+@media (max-width:520px){.steps{--u:.42}.step strong{font-size:12px}.step .ch-w{display:none}}
+@media (prefers-reduced-motion:reduce){.step .orb{transition:none}}
+
+/* 장: 길 위의 점 */
+.chapter{padding:120px 0 110px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:64px}
+.ch-head{display:flex;flex-direction:column;gap:6px}
+.ch-head .num{display:inline-flex;align-items:center;gap:14px;font-size:15px;font-weight:300;letter-spacing:.01em;margin:0 0 18px -6px}
+.ch-head .num .orb{width:44px;height:44px}
+.ch-head .num .o1,.ch-head .num .o2{filter:blur(2px)}
+.ch-head .num .o6{width:26px;height:26px;margin:9px}
+.ch-head .stage{font-size:14px;color:var(--muted);max-width:34em;margin-top:6px}
+.ch-head h2{font-size:clamp(34px,5.2vw,60px);font-weight:400;letter-spacing:-0.035em;line-height:1.15}
+.ch-head .when{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;color:var(--ink);font-size:clamp(18px,2vw,22px);font-weight:300}
+.bridge{position:relative;font-weight:700;font-size:clamp(18px,2.2vw,22px);line-height:1.5;max-width:28em;padding-left:30px;letter-spacing:-0.01em}
+.bridge::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 14px 9px rgba(var(--blue-rgb),.45)}
+
+/* 챕터 본문: 한 단으로 흐르는 이야기. 글은 읽기 좋은 폭으로, 이미지는 더 넓게. 프로젝트 정보는 맨 끝에 */
+.shots.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots.s3 img{aspect-ratio:4/3;object-fit:cover;object-position:top left;height:auto}
+@media (max-width:560px){.shots.s3{grid-template-columns:1fr}}
+.shots.sq img{aspect-ratio:1/1;object-fit:contain;background:#f5f5f5}
+.prose > p.cap{margin-top:-18px;font-size:13.5px;color:var(--muted)}
+.shots.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shots.s4 img{border:1px solid rgba(255,255,255,.12)}
+@media (max-width:640px){.shots.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.strip{display:flex;gap:14px;overflow-x:auto;max-width:980px;padding:4px 0 14px;scroll-snap-type:x proximity;scrollbar-color:rgba(255,255,255,.35) transparent}
+.strip img{flex:0 0 auto;width:clamp(180px,22vw,236px);height:auto;border-radius:18px;scroll-snap-align:start}
+@media print{.strip{flex-wrap:wrap;overflow:visible}.strip img{width:22%}}
+.ch-body{display:block}
+/* 챕터가 열리는 장면: 제목과 그 단계의 별이 한 화면을 쓴다 */
+.ch-head{position:relative;min-height:86vh;min-height:86svh;justify-content:center;padding-right:clamp(0px,34vw,440px)}
+.ch-head .num .orb{position:absolute;right:clamp(0px,6vw,90px);top:50%;width:var(--os);height:var(--os);margin:0;transform:translate(0,-50%) scale(.55);opacity:0;filter:blur(calc(var(--ob) + 14px));transition:transform 1.6s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease,filter 1.8s ease}
+.ch-head .num .o1{--os:clamp(240px,34vw,420px);--ob:10px;background:radial-gradient(circle,rgba(255,255,255,.42) 0%,rgba(255,255,255,.3) 22%,rgba(255,255,255,.14) 45%,rgba(255,255,255,.04) 62%,rgba(255,255,255,0) 72%)}
+.ch-head .num .o2{--os:clamp(190px,26vw,320px);--ob:6px;background:radial-gradient(circle,rgba(255,255,255,.7) 0%,rgba(255,255,255,.42) 24%,rgba(255,255,255,.14) 48%,rgba(255,255,255,0) 68%)}
+.ch-head .num .o3{--os:clamp(150px,20vw,240px);--ob:2.5px}
+.ch-head .num .o4{--os:clamp(130px,16vw,200px);--ob:1.5px}
+.ch-head .num .o5{--os:clamp(110px,13vw,165px);--ob:.8px}
+.ch-head .num .o6{--os:clamp(96px,11vw,140px);--ob:.5px}
+.ch-head.in .num .orb{transform:translate(0,-50%) scale(1);opacity:1;filter:blur(var(--ob))}
+.ch-head > *:not(.num){transition:opacity .9s ease .35s,transform .9s cubic-bezier(.2,.7,.2,1) .35s}
+.ch-head .num{transition:opacity .9s ease .2s}
+html.js .ch-head:not(.in) > *{opacity:0}
+html.js .ch-head:not(.in) > *:not(.num){transform:translateY(14px)}
+.ch-head:not(.in) .num .orb{opacity:0}
+.chapter,footer#next{gap:40px}
+.ch-head .num{margin-left:0}
+@media (max-width:760px){
+  .ch-head{min-height:78svh;padding-right:0;padding-top:clamp(200px,52vw,300px);justify-content:flex-end}
+  .ch-head .num .orb{right:auto;left:50%;top:clamp(110px,30vw,170px);transform:translate(-50%,-50%) scale(.55)}
+  .ch-head.in .num .orb{transform:translate(-50%,-50%) scale(1)}
+  .ch-head .num .o1{--os:240px}.ch-head .num .o2{--os:200px}.ch-head .num .o3{--os:170px}.ch-head .num .o4{--os:140px}.ch-head .num .o5{--os:120px}.ch-head .num .o6{--os:104px}
+}
+@media (prefers-reduced-motion:reduce){.ch-head .num .orb,.ch-head > *{transition:none}}
+
+/* 챕터 별의 움직임: 숨 쉬듯 커졌다 작아지고, 빛의 고리가 퍼지고, 스크롤에 따라 모여든다 */
+.ch-head{--sp:0}
+.ch-head.in .num .orb{filter:blur(calc(var(--ob) + (1 - var(--sp))*6px));translate:0 calc((.5 - var(--sp))*70px);animation:orbBreath 5.5s ease-in-out 1.6s infinite}
+.ch-head .num .orb::before,.ch-head .num .orb::after{content:"";position:absolute;inset:18%;border-radius:50%;border:1px solid rgba(255,255,255,.5);opacity:0;pointer-events:none}
+.ch-head.in .num .orb::before{animation:orbRing 6s ease-out 2s infinite}
+.ch-head.in .num .orb::after{animation:orbRing 6s ease-out 5s infinite}
+@keyframes orbBreath{0%,100%{scale:1}50%{scale:1.09}}
+@keyframes orbRing{0%{transform:scale(.6);opacity:0}12%{opacity:.5}100%{transform:scale(2.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ch-head.in .num .orb,.ch-head.in .num .orb::before,.ch-head.in .num .orb::after{animation:none;translate:none}}
+@media print{.ch-head .num .orb::before,.ch-head .num .orb::after{display:none}}
+/* 옆에 떠 있는 여섯 별: 지금 읽는 챕터를 보여주고 누르면 이동 */
+.rail{position:fixed;right:clamp(14px,2.2vw,30px);top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:16px;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.rail.on{opacity:1;pointer-events:auto}
+.rail::before{content:"";position:absolute;right:9px;top:6px;bottom:6px;width:1px;background:rgba(255,255,255,.18)}
+.rail a{position:relative;display:flex;align-items:center;gap:12px;text-decoration:none;height:20px}
+.rail a span{font-size:12.5px;font-weight:300;color:rgba(243,243,241,.0);transform:translateX(6px);transition:color .3s,transform .3s;white-space:nowrap}
+.rail a .orb{width:20px;height:20px;opacity:.45;transform:scale(.7);transition:opacity .3s,transform .4s}
+.rail a .o1{filter:blur(2px)}.rail a .o2{filter:blur(1.4px)}.rail a .o3{filter:blur(.8px)}
+.rail a:hover span,.rail a:focus-visible span,.rail a.cur span{color:rgba(243,243,241,.85);transform:none}
+.rail a:hover .orb,.rail a:focus-visible .orb{opacity:.85;transform:scale(1)}
+.rail a.cur .orb{opacity:1;transform:scale(1.35)}
+@media (max-width:900px){.rail{display:none}}
+
+.ch-head .desc{margin-top:20px;max-width:36em;font-size:16px;line-height:1.75;color:rgba(243,243,241,.9)}
+.prose{display:flex;flex-direction:column;gap:24px}
+.prose > p{max-width:720px;color:rgba(243,243,241,.9);font-size:16px;line-height:1.9}
+.prose > p.lead{max-width:900px;font-size:clamp(21px,2.6vw,32px);font-weight:300;line-height:1.5;letter-spacing:-0.015em;color:#fff;padding-bottom:26px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.prose b.k{color:#fff;font-weight:500}
+.prose a,.meta a{color:var(--ink);text-underline-offset:3px}
+.prose .fig,.prose .shot,.prose .shots{max-width:980px;width:100%;margin-top:10px;margin-bottom:10px}
+.prose > p.fill{color:var(--muted)}
+dl.meta.end{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px 36px;margin:30px 0 0;padding:28px 0 0;border:0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.65;max-width:980px}
+dl.meta.end dt{font-size:12.5px;font-weight:300;color:var(--muted)}
+dl.meta.end dd{margin:4px 0 0}
+
+/* 채울 곳 */
+.fill{border:1px dashed var(--ink);color:var(--muted);padding:10px 14px;font-size:14.5px;line-height:1.55;border-radius:999px}
+div.fill,p.fill,li.fill{border-radius:14px}
+span.fill{padding:1px 10px;display:inline-block}
+.shot{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.04)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:560px){.shots{grid-template-columns:1fr}}
+
+.main a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.fig{margin:0;display:flex;flex-direction:column;gap:8px}
+.fig img{display:block;width:100%;height:auto;border-radius:14px}
+.fig figcaption{font-size:13.5px;color:var(--muted)}
+
+/* 메모: 점에서 뻗은 가는 선 끝에 적은 말 */
+.note{position:relative;padding-top:26px;font-size:16.5px;font-weight:700;line-height:1.5;letter-spacing:-0.01em;max-width:270px;display:flex;flex-direction:column;gap:8px}
+.note::before{content:"";position:absolute;left:0;top:8px;width:72px;height:1px;background:var(--ink)}
+.note::after{content:"";position:absolute;left:-4px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 12px 8px rgba(var(--blue-rgb),.4)}
+.note small{order:2;font-size:12.5px;font-weight:500;color:var(--muted)}
+.note small::before{content:"- "}
+.note span{font-weight:400}
+
+/* 프로젝트: 다섯 개 모두 같은 틀 */
+.proj{border-top:1px solid var(--ink);padding-top:22px}
+.proj .tag{font-size:12.5px;font-weight:700;color:var(--muted)}
+.proj h3{font-size:clamp(23px,3vw,30px);font-weight:800}
+.proj .intro{font-weight:500}
+dl.meta{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 24px;font-size:15.5px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+dl.meta dt{font-weight:700}
+dl.meta dd{margin:0}
+.sub{font-size:14.5px;font-weight:800;margin-top:10px}
+.status{display:inline-block;font-size:12.5px;font-weight:400;background:var(--pill);border-radius:99px;padding:3px 14px;align-self:flex-start}
+
+.turn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ink);border-radius:18px;overflow:hidden}
+.turn > div{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px}
+.turn > div + div{border-left:1px solid var(--ink);background:rgba(255,255,255,.09)}
+.turn h4{margin:0;font-size:13.5px;font-weight:700;color:var(--muted)}
+.turn > div + div h4{color:var(--ink)}
+.turn ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:560px){.turn{grid-template-columns:1fr}.turn > div + div{border-left:0;border-top:1px solid var(--ink)}}
+
+/* 짧은 목록 */
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.list h4{margin:0;font-size:15.5px;font-weight:800}
+.list p{color:var(--muted);font-size:15.5px}
+@media (max-width:560px){.list li{grid-template-columns:1fr}}
+
+.books{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+
+.rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:24px}
+.rules h4{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-0.02em}
+.rules p{color:var(--muted)}
+
+footer{padding:120px 0 150px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:64px}
+
+/* 글 수정 모드 (제출 전에 제거할 임시 도구) */
+.editbar{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:calc(100vw - 32px);font-size:13px}
+.editbar button{font:inherit;color:#000;background:#F3F3F1;border:0;border-radius:99px;padding:9px 16px;cursor:pointer}
+.editbar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.editbar .sub-btn{display:none;background:#2A2C2E;color:#F3F3F1}
+.editing .editbar .sub-btn{display:inline-block}
+.editbar .msg{align-self:center;color:#F3F3F1;background:rgba(0,0,0,.7);padding:4px 10px;border-radius:99px}
+.editbar .msg:empty{display:none}
+.editing [data-k]{outline:1px dashed rgba(255,255,255,.35);outline-offset:4px;border-radius:2px;cursor:text}
+.editing [data-k]:hover{outline-color:rgba(255,255,255,.8)}
+.editing [data-k]:focus{outline:1.5px solid #fff}
+.editing [data-k].changed{outline-color:#7CC4FF}
+.editing .js .fade-io,.editing .fade-io,.editing .reveal,.editing .land-steps .step{opacity:1 !important;transform:none !important}
+.editing #glow{display:none}
+.editpanel{position:fixed;inset:auto 16px 70px 16px;z-index:21;max-width:640px;margin-left:auto;background:#111314;border:1px solid #3A3D40;border-radius:14px;padding:14px;display:none;flex-direction:column;gap:10px}
+.editpanel.open{display:flex}
+.editpanel textarea{width:100%;height:220px;background:#000;color:#F3F3F1;border:1px solid #3A3D40;border-radius:8px;padding:10px;font:13px/1.6 var(--body)}
+.editpanel p{font-size:13px;color:#F3F3F1}
+
+/* PDF로 뽑을 때 */
+@media print{
+  .rail{display:none}.ch-head{min-height:0;padding-right:0}.ch-head > *{opacity:1!important;transform:none!important}.ch-head .num .orb{position:static;width:44px;height:44px;opacity:1;transform:none;filter:none}
+  .door-hint{display:none}
+  .doors{display:none}.about{position:static;opacity:1;visibility:visible;overflow:visible;break-before:page;break-after:page}.about .sky{display:none}.about-in{transform:none;padding-left:0;padding-right:0}.about-top{display:none}
+  body{font-size:11pt}
+  body::after,#glow,.star,.spark,.left-star,.cue,.editbar,.editpanel{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .land{min-height:0;padding:28px 0}
+  .js .land-about .fade-io,.js .reveal,.js .land-steps .step{opacity:1 !important;transform:none !important}
+  .chapter{break-before:page;border-top:0;padding:0}
+  footer{break-before:page;padding:0}
+  .shot,.fig{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="glow" aria-hidden="true"></div>
+<nav class="rail" aria-label="챕터 바로가기">
+  <a href="#ch1"><span>Chapter 1</span><i class="orb o1"></i></a>
+  <a href="#ch2"><span>Chapter 2</span><i class="orb o2"></i></a>
+  <a href="#ch3"><span>Chapter 3</span><i class="orb o3"></i></a>
+  <a href="#ch4"><span>Chapter 4</span><i class="orb o4"></i></a>
+  <a href="#ch5"><span>Chapter 5</span><i class="orb o5"></i></a>
+  <a href="#next"><span>Chapter 6</span><i class="orb o6"></i></a>
+</nav>
+
+<div class="wrap">
+
+<section class="land land-name">
+  <p class="label">Apple Developer Academy</p>
+  <h1>Sunghee<br>Lee</h1>
+  <nav class="doors" aria-label="둘러보기">
+    <a class="door door-about" href="#about" aria-describedby="about-hint"><i class="orb o6" aria-hidden="true"></i><span>About me</span></a>
+    <a class="door" href="#journey"><i class="orb o6" aria-hidden="true"></i><span>My journey</span></a>
+  </nav>
+  <p class="door-hint" id="about-hint">포트폴리오 외의 제 소개와 아카이빙 공간입니다! 여유 시간이 되신다면 봐주세요!</p>
+  <span class="sky" aria-hidden="true"><i></i><i></i></span>
+  <!-- 잠시 뺌: <span class="cue" aria-hidden="true"><span>Scroll</span><i></i></span> -->
+</section>
+
+
+<section class="about" id="about" aria-label="About me" aria-hidden="true">
+  <span class="sky" aria-hidden="true"><i></i><i></i></span>
+  <div class="about-in">
+    <p class="about-top"><a href="#top" data-close>Sunghee Lee</a><a href="#journey" data-close>My journey</a></p>
+    <h2>About me</h2>
+    <dl class="about-facts">
+      <div><dt>학교</dt><dd>한동대학교 제품디자인 · AI융합 2학년</dd></div>
+      <div><dt>나이</dt><dd>21살</dd></div>
+    </dl>
+    <div class="about-block">
+      <h3>좋아하는 음악</h3>
+      <ul class="music">
+        <li><span class="about-fill">채울 곳: 곡 제목 — 아티스트</span></li>
+        <li><span class="about-fill">채울 곳: 곡 제목 — 아티스트</span></li>
+        <li><span class="about-fill">채울 곳: 곡 제목 — 아티스트</span></li>
+      </ul>
+    </div>
+    <div class="about-block">
+      <h3>좋아하는 순간들</h3>
+      <div class="album">
+        <figure><div class="ph"><span class="about-fill sm">사진</span></div><figcaption>채울 곳: 짧은 설명</figcaption></figure>
+        <figure><div class="ph"><span class="about-fill sm">사진</span></div><figcaption>채울 곳: 짧은 설명</figcaption></figure>
+        <figure><div class="ph"><span class="about-fill sm">사진</span></div><figcaption>채울 곳: 짧은 설명</figcaption></figure>
+        <figure><div class="ph"><span class="about-fill sm">사진</span></div><figcaption>채울 곳: 짧은 설명</figcaption></figure>
+        <figure><div class="ph"><span class="about-fill sm">사진</span></div><figcaption>채울 곳: 짧은 설명</figcaption></figure>
+        <figure><div class="ph"><span class="about-fill sm">사진</span></div><figcaption>채울 곳: 짧은 설명</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="land land-about" id="journey">
+  <p class="fade-io"><span class="line">별은 형태 없는 구름으로 시작해, 오랜 시간 뭉치고 눌리며 뜨거워지다가, 어느 순간 스스로 빛나기 시작합니다.</span><span class="line">제 여정도 그 과정과 닮아 있기에, 제 이야기를 아래 챕터들에 담았습니다.</span></p>
+</section>
+
+<section class="land land-steps reveal-group">
+  <nav class="steps" aria-label="챕터로 이동">
+    <a class="step" href="#ch1"><span class="box"><span class="orb o1"></span></span><strong><span class="ch-w">Chapter </span>1</strong></a>
+    <a class="step" href="#ch2"><span class="box"><span class="orb o2"></span></span><strong><span class="ch-w">Chapter </span>2</strong></a>
+    <a class="step" href="#ch3"><span class="box"><span class="orb o3"></span></span><strong><span class="ch-w">Chapter </span>3</strong></a>
+    <a class="step" href="#ch4"><span class="box"><span class="orb o4"></span></span><strong><span class="ch-w">Chapter </span>4</strong></a>
+    <a class="step" href="#ch5"><span class="box"><span class="orb o5"></span></span><strong><span class="ch-w">Chapter </span>5</strong></a>
+    <a class="step" href="#next"><span class="box"><span class="orb o6"></span></span><strong><span class="ch-w">Chapter </span>6</strong></a>
+  </nav>
+</section>
+
+<section class="chapter" id="ch1">
+<div class="ch-head">
+<span class="num"><i class="orb o1"></i>Chapter 1</span>
+<h2>SODA 학회</h2>
+<p class="when">제로파인더</p>
+<p class="desc">제로, 저당 식품을 한곳에서 찾아 비교하고 하루 당 섭취량을 기록하는 앱입니다.<br>저속노화, 혈당 조절처럼 건강에 관심이 많은 20~30대를 위해 만들었습니다.</p></div>
+<div class="ch-body">
+
+<div class="prose">
+<p class="lead">앱의 요소와 기능들이 왜 이 위치에 있어야 하고, 어떤 흐름이 자연스러운 흐름인지를 처음으로 고민하게 되었습니다.</p>
+<p>대학교 1학년 때, 방학을 알차게 보내고 싶어 앱을 만드는 학회인 SODA(소다)에 들어갔습니다. 소다를 통해 피그마라는 툴을 익히고 다양한 앱들을 만들며, 개발자와 협업을 하는 방법을 배웠습니다. 제가 만들어보고 싶다고 생각했던 것들을, 디자인 스프린트라는 방법론을 통해 기획하고 직접 화면을 디자인하며, <b class="k">처음으로 디자인에 눈을 떴습니다.</b></p>
+<p>그중에서, 제가 소개하고자 하는 프로젝트는 '제로파인더'라는 앱입니다. 소다에 들어와서 처음으로 만들었던 앱이자, 저희의 열정이 담긴 앱입니다.</p>
+<figure class="fig"><img alt="제로파인더 표지" height="893" src="img/zf-cover.jpg" width="1440"/></figure>
+<p><b class="k">제로 식품은 계속 늘어나는데 성분, 가격, 구매처 정보가 여러 곳에 흩어져 있었습니다.</b> 원하는 제품을 찾으려면 사이트를 일일이 돌아다녀야 했습니다. 게다가 대체당 중에서도 섭취했을 때 혈당이 올라가는 것이 있어서, 제로 제품이라고 해도 어떤 영양성분이 얼마나 들어갔는지 직접 확인할 필요가 있었습니다.</p>
+<p>그래서 제로파인더에는 사용자가 먹고 싶은 제품을 입력하면 그와 비슷한 제로, 저당 제품을 추천해주는 기능을 넣었고, 제품마다 어떤 대체당이 쓰였는지와 영양 정보를 볼 수 있게 했습니다. 또 목표 당 섭취량을 정해두고 일, 주, 월 단위로 얼마나 섭취했는지 확인할 수 있는 당 추적기도 함께 만들었습니다.</p>
+<p>디자인 스프린트로 타겟과 아이디어를 정하고, 손으로 그린 스케치에서 와이어프레임을 만든 뒤, 주요 기능들이 포함된 화면을 디자인해 <b class="k">5일 차에 UT(사용자 테스트)를 진행했습니다.</b> 처음 진행한 프로젝트의 UT는 정말 혼란스러웠던 것 같습니다.</p>
+<p>UT에서는 여러 피드백을 받았습니다. 당 데이터를 추가하는 버튼을 찾지 못하거나 어떤 데이터를 추가하는 건지 직관적이지 않다는 피드백이 있었고, 날짜와 시간, 그램을 매번 수동으로 입력하는 것이 부담이라는 피드백도 있었습니다. 당을 줄이기 위해 쓰는 앱인데 '목표 섭취당'이라는 용어가 당을 채워야 할 것만 같은 느낌이 든다는 이야기도 들었고, 목표 섭취당을 설정하는 곳이 마이페이지에 있는 게 흐름에 맞지 않다는 피드백도 받았습니다.</p>
+<p>다양한 피드백을 받으며, 사용자들이 어떠한 부분에서 불편함을 느끼는지, 어떤 색상과 아이콘, 용어를 쓰는 것이 사용자에게 좀 더 직관적으로 와닿을 수 있을지 많이 고민했습니다. 그 결과 <b class="k">'목표 섭취당'이라는 용어를 '오늘의 당 섭취량'으로 바꾸고, 이를 설정하는 기능을 당 추적기 페이지로 옮겼습니다.</b> 또 섭취당이 늘어날수록 빨간색으로 변하게 하고, 안내 문구를 추가했습니다.</p>
+<div class="shots">
+<figure class="fig"><img alt="제로파인더 홈, 검색, 검색 결과 화면" height="900" src="img/zf-ui1.jpg" width="1440"/><figcaption>홈에서 저당 제품을 검색하고, 오늘의 당 섭취량을 바로 확인합니다.</figcaption></figure>
+<figure class="fig"><img alt="당 추적기 일간, 주간, 월간 화면" height="900" src="img/zf-ui2.jpg" width="1440"/><figcaption>일, 주, 월 단위 당 추적기</figcaption></figure>
+</div>
+<p>그저 다른 앱의 UI를 참고해 이것저것 화면을 만들었던 저는, 피드백을 반영해 고쳐가면서 테마 색 하나, 앱 아이콘 하나처럼 겉보기에 단순한 요소에도 많은 고민이 필요하다는 걸 알았습니다. 아무 생각 없이 쓰던 화면 요소들에도 세심한 설계가 있었다는 것도 알게 되었습니다. <b class="k">앱의 요소와 기능들이 왜 이 위치에 있어야 하고, 어떤 흐름이 자연스러운 흐름인지를 처음으로 고민하게 되었습니다.</b> 현재의 제가 보았을 땐 어설펐던 프로젝트이지만, UX/UI에 관심을 가지게 된 계기가 되었습니다.</p>
+<dl class="meta end"><div><dt>성격</dt><dd>SODA 학회 팀 프로젝트 - 4명 (개발자 2명, 디자이너 2명)</dd></div><div><dt>역할</dt><dd>디자인 / 기획(팀 전체)</dd></div><div><dt>기간</dt><dd>2025년 여름방학 중 (3주간 진행)</dd></div><div><dt>결과</dt><dd>한동대학교 SW Festival 우수상</dd></div></dl></div>
+</div>
+</section>
+<section class="chapter" id="ch2">
+<div class="ch-head">
+<span class="num"><i class="orb o2"></i>Chapter 2</span>
+<h2>SODA 부학회장</h2>
+<p class="when">교육 세션 개편</p>
+<p class="desc">부학회장이 된 뒤, 오래된 교육 자료를 지금 쓰는 도구와 방식에 맞게 다시 만들어 아랫기수를 가르쳤습니다.</p></div>
+<div class="ch-body">
+
+<div class="prose">
+<p class="lead">저희 학회가 꾸준히 이어지려면 단순히 툴을 배우는 것이 아니라, 기획과 디자인, 개발에서 AI를 적절히 사용하는 법을 배우고 더 효율적으로 일하는 방법 또한 가르쳐야 한다고 생각했습니다.</p>
+<p>저희 학교는 3학년이 되어야 UX/UI 수업을 제대로 들을 수 있습니다. 조금이라도 더 빨리 지식을 알고 싶고, 그걸 활용해 더 나은 앱 화면을 만들고 싶다는 생각에 The Answer(앤써)라는 UX/UI 학회에 들어갔습니다. 앤써는 규칙이 있고, 공부할 때와 쉴 때가 분명한 곳이었습니다. 그런데 고학번 위주의 학회 특성상, 모두가 바쁜 상황에서 많은 활동을 하다 보니 프로젝트 일정이 조금씩 밀렸고, <b class="k">UX/UI를 주제로 했던 활동들 중 몇 개는 끝내 제대로 마무리하지 못한 채 흐지부지됐습니다.</b></p>
+<p>같은 시기의 소다는 반대였습니다. 생긴 지 4년밖에 되지 않은 학회라 그런지 규칙이 아직 자리 잡지 않았고, 교육 자료도 한동안 업데이트되지 않은 상태였습니다. <b class="k">제대로 된 틀이 없었던 것입니다.</b></p>
+<p>저희 학회는 3주 정도의 교육 주차 동안 피그마 기능을 익힌 다음 프로젝트를 시작합니다. 그런데 피그마에 새로운 기능이 많이 생겼고 AI가 발전하면서, 저희 학회가 꾸준히 이어지려면 단순히 툴을 배우고 그걸 바탕으로 협업과 프로젝트를 하는 것이 아니라, <b class="k">기획과 디자인, 개발에서 AI를 적절히 사용하는 법을 배우고 더 효율적으로 일하는 방법 또한 가르쳐야 한다고 생각했습니다.</b> 그래서 세션 파트에는 피그마 모션, 피그마 사이트 등의 내용을 추가했습니다.</p>
+<p>또한 앤써 학회에서 기획에 관한 과정을 조금 더 깊이 배우게 되면서, 소다 학회가 해온 디자인 스프린트 또한 정말 좋은 방법론이지만, AI 시대가 온 만큼 기획을 더 꼼꼼히 하는 방식이 중요하다는 생각이 들었습니다. 그래서 첫 번째로 제안한 것이 <b class="k">클로드를 활용해 기획부터 프로토타입까지 만들어보는 세션이었습니다.</b> 저희 학회 특성상 디자인 스프린트를 진행하는 것은 필수였기에, 이미 기획을 어느 정도 끝낸 경우와 처음부터 기획하는 경우를 나누어 템플릿과 방법을 만들어 놓았습니다. 하지만 세션 일정이 학회의 다른 세션들에 밀려, 그 당시에는 학회원들이 바로바로 적용해보지 못해 아쉬웠습니다.</p>
+<p>또한 디자인 스프린트를 하기 전에 학회원들이 주제를 생각할 시간이 부족하다는 점에서 아쉬움을 느껴, 동계 방학 전인 학기 중에 <b class="k">데스크 리서치 방법을 알려주고 간단한 아이디어톤을 진행했습니다.</b> 2026 동계 방학 일정을 짜면서는 새로운 기수들의 디자인 스프린트 전에 방학 과제로 데스크 리서치를 넣고, 디자인 스프린트 후 AI를 사용해 리스프린트를 하여 이전 스프린트와 결과를 비교하고 놓친 것을 반영하는 방식으로 세션 계획을 바꾸어 보았습니다. 이번 12월 방학부터 적용할 예정입니다.</p>
+<div class="shots s3">
+<figure class="fig"><img alt="클로드 디자인 세션 자료" src="img/soda-1.jpg"/><figcaption>클로드 디자인 세션 자료</figcaption></figure>
+<figure class="fig"><img alt="피그마 모션 세션 자료" src="img/soda-2.jpg"/><figcaption>피그마 모션 세션 자료</figcaption></figure>
+<figure class="fig"><img alt="아이디어톤 리서치 세션 자료" src="img/soda-3.jpg"/><figcaption>아이디어톤 리서치 세션 자료</figcaption></figure>
+</div>
+<p>그 뒤로 새 기수는 베리어블로 컴포넌트를 더 쉽게 만들 수 있게 됐고, 프로토타입을 연결하거나 발표 자료를 만들 때 모션을 썼습니다. Figma Sites도 함께 써보면서 각자의 포트폴리오를 만들었습니다.</p>
+<p><b class="k">가르치는 일은 배우는 일보다 힘들었습니다.</b> 제가 아는 것을 상대도 안다고 생각하면 안 됐고, 생각보다 훨씬 자세하게 설명해야 했습니다. 그 과정이 저도 더 정확히 배우는 계기가 되었던 것 같습니다.</p>
+<dl class="meta end"><div><dt>성격</dt><dd>SODA 학회 운영</dd></div><div><dt>역할</dt><dd>디자이너 교육 과정의 내용 기획, 자료 제작, 세션 진행</dd></div><div><dt>대상</dt><dd>SODA 9, 10기</dd></div><div><dt>기간</dt><dd>2026년 1학기, 여름방학, 2학기</dd></div></dl></div>
+</div>
+</section>
+<section class="chapter" id="ch3">
+<div class="ch-head">
+<span class="num"><i class="orb o3"></i>Chapter 3</span>
+<h2>산학 프로젝트</h2>
+<p class="when">포항시 재가장애인 현황맵</p>
+<p class="desc">포항의 장애인복지관 사례관리자가 담당 재가장애인의 방문 일정을 관리하는 대시보드입니다. 처음으로 클라이언트의 실제 업무와 불편에서 출발한 프로젝트입니다.</p></div>
+<div class="ch-body">
+
+<div class="prose">
+<p class="lead">디자인은 만들고 싶은 것을 구현하는 일이 아니라, 사용자의 상황을 근거로 판단하는 일이라는 걸 배웠습니다.</p>
+<figure class="fig"><img alt="현황맵 PC 대시보드 화면" src="img/map-pc.jpg"/><figcaption>PC 홈화면. 필터, 이용자 목록, 지도, 이용자 상세를 한 화면에서 봅니다.</figcaption></figure>
+<p>그동안 소다 학회에서 만든 앱은 대부분 저희의 관심사에서 출발했고, 기능을 먼저 정한 뒤 예상 유저를 그 기능에 맞추는 식이었던 것 같습니다. 사용자를 생각하기보다는 저희가 만들고 싶은 것들을 만들었습니다. <b class="k">이번에는 처음으로 클라이언트의 요청을 받아 그들의 실제 업무와 불편에서 출발했습니다.</b></p>
+<p>처음 자료를 받았을 때 저는 재가장애인 거주 현황과 서비스 기관 위치를 보여주는 조회용 웹이면 된다고 생각했습니다. 하지만 담당자와 반복해서 이야기하며 알게 된 요구는 달랐습니다. 마지막 방문일을 기록해 누구를 언제 다시 찾아가야 하는지, 며칠이 지났는지 보이게 하고, 같은 날 방문할 인원을 모아 동선까지 짤 수 있어야 했습니다. <b class="k">조회보다 일정 관리가 더 중요했던 것입니다.</b> 그래서 저희는 <b class="k">기획을 뒤엎고 사례관리자의 업무 흐름을 기준으로 다시 설계해</b> 프로젝트를 잘 마무리하고 실제 사용까지 이어질 수 있었습니다.</p>
+<p>처음으로 진정으로 유저들을 위한 디자인을 했던 경험이었습니다. 제가 만든 화면을 실제로 누군가가 업무에 사용한다는 점이 제 동기가 되어, 유저들을 위한 디자인을 하기 위해 고민하는 한순간 한순간이 제가 끝까지 몰입할 수 있게 도왔습니다.</p>
+<p>또한 <b class="k">클라이언트와의 소통이 정말 중요하다는 것도 알게 되었습니다.</b> 클라이언트들도 무엇을 어디까지 이야기해줘야 할지 모르고, 저희도 저희가 제대로 이해했는지 알 수 없었기에, 많은 소통이 필요했습니다. '지식의 저주'라는 말이 있습니다. 자신이 이미 아는 것은 상대도 알 거라고 여기고, 어느 정도만 설명한 채 넘어가게 된다는 뜻입니다. 이를 뼈저리게 느꼈고, 사용자에 더 집중하는 계기가 되었습니다. 이 과정에서 <b class="k">디자인은 만들고 싶은 것을 구현하는 일이 아니라, 사용자의 상황을 근거로 판단하는 일이라는 걸 배웠습니다.</b></p>
+<div class="shots sq">
+<figure class="fig"><img alt="현황맵 컴포넌트" src="img/map-ds.jpg"/><figcaption>컴포넌트</figcaption></figure>
+<figure class="fig"><img alt="현황맵 모바일 화면" src="img/map-mo.jpg"/><figcaption>모바일 화면</figcaption></figure>
+</div>
+<dl class="meta end"><div><dt>성격</dt><dd>산학 프로젝트. 기관과 학생을 연결해 실무를 경험하게 하는 프로그램입니다.</dd></div><div><dt>팀</dt><dd>4명 (개발자 3명, 디자이너 1명)</dd></div><div><dt>역할</dt><dd>디자이너. PC, 모바일 화면 디자인</dd></div><div><dt>기간</dt><dd>2026년 여름방학 ~ 9월 15일, 10주 프로젝트</dd></div><div><dt>결과</dt><dd>시연 반응이 매우 긍정적. 복지관에서 실사용 되고 있음</dd></div></dl></div>
+</div>
+</section>
+<section class="chapter" id="ch4">
+<div class="ch-head">
+<span class="num"><i class="orb o4"></i>Chapter 4</span>
+<h2>2026년 여름방학</h2>
+<p class="when">나를 알아가는 시간 (~ing)</p>
+<p class="desc">정해진 일정이 없던 방학에, 책을 읽고 운동을 하며 저 자신을 살펴보고 생각을 정리한 기록입니다.</p></div>
+<div class="ch-body">
+
+<div class="prose">
+<p class="lead">제가 좋아하는 것, 행복한 순간, 추구하는 삶. 저에게 집중하는 시간을 가졌습니다.</p>
+<p>본격적으로 제 자신에 대해 생각하게 된 건, 2026년 여름방학 때부터였습니다. 대학교에 오고 나서 두 번의 방학을 소다 학회에 소속되어 보내며, 방학에도 정해진 시간표 속에서 주어진 일을 하며 지냈습니다. 그런데 <b class="k">2026년 여름방학은 제가 처음으로 정해진 일정 없이 시작한 방학이었습니다.</b> 물론 그 기간에 앞에서 말한 현황맵 프로젝트도 하고, 중간중간 소다에 가서 특별 세션을 하기도 했고, 알바도 세 개나 했지만, 소다 학회처럼 하나의 목표를 가지고 한 일이 아니라 그저 저의 비는 시간들을 채우기 위해 했던 일들이었습니다. 그때 당시엔 그 비는 시간들이 되게 무의미한 시간들 같았습니다.</p>
+<p>그렇게 한 달 정도를 보내다 보니 많이 힘들었고, 그때 <b class="k">제가 쉬는 법을 모르는 사람이고 저 자신과 딱히 친하지 않다는 걸 깨달았습니다.</b> 제가 무엇을 좋아하고, 어떤 것을 할 때 행복하고, 어떤 삶을 추구하는지를 잘 몰랐던 것 같습니다. 그것들을 알면 쉬는 시간에도 제가 좋아하는 것들을 하고, 딱히 무언가를 하지 않더라도 제가 추구하는 삶과 가까워지는 행동이라면 그 시간들이 행복할 것 같다는 생각을 하게 되었습니다.</p>
+<p>그러다가 『애매함을 사랑하기』라는 책을 발견했는데, 그 책은 저를 단단하게 만들어주었습니다. 지금까지 에세이나 자기계발 쪽의 책은 그 사람들의 삶에 대한 이야기이기에, 그 사람들과 다른 삶을 산 저에겐 딱히 와닿지 않았습니다. 그런데 이 책은 한 챕터, 한 챕터를 읽는 게 아까울 정도로 하나하나가 다 와닿는 글이었고, 운이 좋게도 제게 어떤 상황이 찾아올 때마다 그에 맞는 챕터가 등장했던 것 같습니다. 그렇게 <b class="k">그 책을 정말 여러 번 읽고 와닿는 말들을 필사하다 보니, 제 내면이 많이 단단해졌습니다.</b> 그중에서도 “헤맨 만큼 내 땅이다”라는 문장이 가장 와닿았습니다. 아마 저 문장이 그때의 저에게 헤매도 괜찮다고 위로하는 말 같았기 때문이 아닐까 싶습니다.</p>
+<p>책과 비슷한 시기에 운동도 시작했습니다. 방학 때는 힙합 댄스 학원을 다녔는데, 수업을 받는 한 시간 반 동안 정말 오랜만에 전자기기 없이 무언가에 집중할 수 있었습니다. 지금은 헬스를 하고 있습니다. 헬스는 어느 근육에 힘이 들어가는지 느껴야 하고, 댄스는 동작을 잘 따라가야 하다 보니 다른 것에 집중할 시간이 없습니다. <b class="k">그래서 운동을 하면 잡념들이 사라지고, 좀 더 긍정적으로 바뀌는 것 같습니다.</b> 기분도 좋아지고, 더 건강한 음식을 선택하고, 자신감도 오릅니다. 무엇보다 제가 주도적으로 하는 일이라 더 좋은 것 같습니다.</p>
+<p>책을 읽고 필사하고, 운동을 하면서 저는 조금 더 저를 가꾸고, 살펴보고, 제 생각들을 정리할 수 있었습니다. <b class="k">그렇게 예전보다 누군가에게 덜 기대고, 혼자서도 조금 더 잘 지낼 수 있게 되었습니다.</b></p>
+<div class="shots">
+<figure class="fig"><img alt="책 문장을 손으로 옮겨 적은 공책" src="img/note-1.jpg"/></figure>
+<figure class="fig"><img alt="책 문장을 손으로 옮겨 적은 공책의 다른 쪽" src="img/note-2.jpg"/></figure>
+</div>
+<p class="cap">필사한 공책</p>
+<p>그렇게 지금까지 찾은 것들은 이렇습니다. <b class="k">저는 아날로그를 사랑합니다.</b> 직접 보고, 직접 행동하는 것들을 좋아합니다. 카메라 말고 제 눈으로 보는 별을 너무 좋아하고, 춤도 보는 것보다는 제가 직접 추는 게 좋습니다. 디지털이 아닌 공책에 무언가를 직접 써 내려가는 게 좋고, 계절의 공기를 느끼며 노래 듣는 걸 좋아합니다. 놀 때는 계획 없이 노는 게 좋은데, 다이소에서 산 용품으로 캠핑을 가거나 모래사장에 돗자리를 깔고 누워서 별을 보는 것 같은 걸 좋아합니다. 그리고 누군가와 인생에 대해, 제 생각에 대해 나누는 것을 좋아하고, 제가 좋아하는 사람들을 행복하게 해주는 것을 좋아합니다. 지금까지 찾은 건 여기까지이고, 나머지는 찾는 중입니다.</p>
+<p>저는 전반적으로 자유로운 상태를 추구하면서도 일할 때는 틀이 없는 것을 싫어했습니다. 처음에는 되게 모순적이라는 생각도 들었는데, 생각을 해보니 <b class="k">저는 주도권이 있는 삶을 원했던 것 같습니다.</b> 놀 때는 계획 없이 제가 하고 싶은 대로 하는 것이, 일할 때는 틀이 있는 것이 주도권이 있는 것이라고 생각합니다. 여행에서는 그때그때 하고 싶은 것을 하는 게 좋고, 일할 때는 막연한 백지보다 어느 정도의 형식이 있는 게 좋습니다. 형식이 있어야 제가 무엇을 해야 할지 알 수 있고, 그 안에서 제 할 일을 더 잘 해내고, 제 아이디어도 잘 표현할 수 있기 때문입니다.</p>
+<p>요즘은 비는 시간에 책을 읽고, 생각해보고 싶었던 것들에 대해 생각해보고, 바다를 보러 가고, 산책을 합니다. <b class="k">비는 시간을 제가 좋아하는 것들로 채우는 법을 이제야 조금 알게 되었습니다.</b> 단단해지기 시작한 건 방학 끝무렵이었지만, 그 여름의 힘들었던 시간이 후회되지 않을 정도로 많이 성장할 수 있었기에, 그 기간마저 부정적인 기억이 아니라 성장한 과정으로 받아들일 수 있게 되었습니다.</p>
+<dl class="meta end"><div><dt>성격</dt><dd>개인</dd></div><div><dt>기간</dt><dd>2026년 8월~</dd></div><div><dt>넣은 이유</dt><dd>제 삶의 많은 변화가 있었던 경험들이었기 때문에</dd></div></dl></div>
+</div>
+</section>
+<section class="chapter" id="ch5">
+<div class="ch-head">
+<span class="num"><i class="orb o5"></i>Chapter 5</span>
+<h2>The Answer 학회</h2>
+<p class="when">SEEDO (~ing)</p>
+<p class="desc">UX를 공부하는 학생이 느낌으로만 알던 디자인을 이유로 설명할 수 있게 돕는 모바일 학습 앱입니다. SEED와 DO를 합쳐, 배움의 씨앗을 실력으로 키운다는 뜻으로 이름을 지었습니다.</p></div>
+<div class="ch-body">
+
+<div class="prose">
+<p class="lead">UX적인 사고를 많이 하고, 배운 걸 적용해 설명하지 못하는 사용자들의 간극을 메워주는 학습 도구를 만들었습니다.</p>
+<p>지금은 앤써의 부학회장이고, 학회에서 하는 프로젝트의 리더를 맡고 있습니다. 소다의 첫 프로젝트와 달라진 점이 있다면, 기획이 더 탄탄해졌다는 것입니다.</p>
+<div class="strip" tabindex="0" aria-label="SEEDO 주요 화면, 옆으로 넘겨 볼 수 있습니다">
+<img alt="SEEDO 화면. 홈" src="img/seedo-a01.jpg" loading="lazy"/>
+<img alt="SEEDO 화면. 학습 목록" src="img/seedo-a02.jpg" loading="lazy"/>
+<img alt="SEEDO 화면. MY" src="img/seedo-a03.jpg" loading="lazy"/>
+<img alt="SEEDO 화면. Warm-up" src="img/seedo-a04.jpg" loading="lazy"/>
+<img alt="SEEDO 화면. 개념 카드 1" src="img/seedo-a05.jpg" loading="lazy"/>
+<img alt="SEEDO 화면. 개념 카드 2" src="img/seedo-a06.jpg" loading="lazy"/>
+<img alt="SEEDO 화면. 개념 카드 3" src="img/seedo-a07.jpg" loading="lazy"/>
+<img alt="SEEDO 화면. 실습: 찾기" src="img/seedo-a08.jpg" loading="lazy"/>
+<img alt="SEEDO 화면. 실습: 쓰기" src="img/seedo-a09.jpg" loading="lazy"/>
+<img alt="SEEDO 화면. 채점 결과" src="img/seedo-a10.jpg" loading="lazy"/>
+<img alt="SEEDO 화면. 실습: 팀원 피드백 고쳐 쓰기" src="img/seedo-a11.jpg" loading="lazy"/>
+</div>
+<p class="cap">SEEDO 주요 화면. 옆으로 넘겨 볼 수 있습니다.</p>
+<p>학회에서 HUSS라는 디자인 사업을 받아왔고, 저희는 UX/UI 학회로서 저희가 UX/UI를 학습할 때 힘들었던 점을 바탕으로 학습 앱을 만들기로 했습니다. 저희는 학회 스터디에서 UX 이론을 배웠지만, <b class="k">배운 걸 실제 화면에 적용해 말로 설명하는 연습은 부족했습니다.</b> 그 이론과 실전 사이의 간극을 저희가 직접 겪었기 때문에, 그걸 메워주는 학습 도구를 직접 설계하고 만들어 검증해보는 것이 이번 프로젝트의 목적이 되었습니다.</p>
+<p>가장 먼저 한 일은 기존 학습 플랫폼을 살펴보는 것이었습니다. 듀오링고, Uxcel, 코드아카데미 등 여덟 개 플랫폼의 학습 방식과 진도 관리를 팀원들과 나누어 조사했고, 설문도 만들어 배포했습니다. 설문은 응답이 소수라 참고용으로만 썼지만, 정해진 로드맵을 따라가기보다 필요한 것만 골라 듣고 싶어 한다는 점은 반영했습니다. 그렇게 타겟은 기본 UX 용어는 알지만 실전에 적용하기 어려운 학습자로, 학습 시간은 10분 정도로 정했습니다.</p>
+<p>그런데 첫 번째 멘토링에서 문제가 어려워 사용자들이 우수수 떨어질 수 있으니 쉽게 쪼개라는 피드백을 받았습니다. 그 뒤로 저희는 좀 더 쉬운 방식으로 갈까 하며 타겟을 다시 고민했고, 공동선언문도 이론을 활용하는 것이 쉽다고 느끼게 하는 방향으로 바꾸었습니다. 멘토님의 말씀은 너무 좋았지만 저희의 초기 목적과는 달랐고, 쉽게 가면 저희가 만들려던 것과 달라진다는 걸 알게 되면서 방향을 한 번 잃어버렸습니다. 그래서 다 같이 다시 정했습니다. <b class="k">이탈을 감안하더라도 난이도는 유지하기로 했고</b>, 공동선언문은 “느낌으로만 알던 디자인을, 이유로 설명할 수 있게 되는 매력을 발견하게 한다”로 고쳤습니다. <b class="k">난이도를 낮추지 않는 대신, 어려운 일을 한 번에 시키지 않고 순서를 쪼개서 가르치기로 했습니다.</b></p>
+<p><b class="k">그 뒤로 학습 흐름을 세 번 고쳤습니다.</b> 처음에는 사진을 분석하는 퀴즈를 먼저 풀고 AI 채점을 받은 뒤, 정답률이 70%를 넘으면 개념을 건너뛰는 방식이었습니다. 그런데 처음부터 채점을 하면 가볍게 들어온 사람이 바로 부담을 느낄 것 같았습니다. 그래서 두 번째에는 웜업에서 정답 없이 느낀 대로만 적게 하고, 개념을 배운 뒤 같은 화면을 다시 설명하게 했습니다.</p>
+<p>두 번째 멘토링에서는 개념과 문제가 섞여 있어 알기 어렵다는 피드백을 받았습니다. 그래서 저희는 ‘다른 개념 없이 한 문장으로 설명되는가’를 기준으로 학습을 다시 쪼개, 원칙 하나가 학습 하나가 되도록 바꾸고 있습니다. 캐릭터 싹수가 말을 걸면 한 줄로 답하는 웜업으로 시작해, 개념 카드 세 장을 보고, 실습 다섯 문제를 푸는 흐름입니다.</p>
+<p>실습도 문장 쓰기를 계속 반복시키는 대신, 문장에 들어갈 조각을 하나씩 모으게 했습니다. <b class="k">어디가 문제인지 찾고, 원칙의 이름을 붙이고, 사용자에게 어떤 일이 생기는지 고른 다음, 그 셋을 한 문장으로 합치는 순서입니다.</b> 이 순서는 저희가 정한 채점 기준인 FPC(Fact, Principle, Consequence)와 같습니다. 개념 카드에서도 개념만 알려주지 않고 어떻게 말하면 되는지까지 넣었는데, 저희의 목표가 아는 것이 아니라 말로 설명하는 것이기 때문입니다.</p>
+<figure class="fig"><a href="img/seedo-flow.jpg?v=2" target="_blank" rel="noopener"><img alt="SEEDO 학습 흐름이 세 번 바뀐 과정" src="img/seedo-flow.jpg?v=2"/></a><figcaption>학습 흐름이 바뀐 과정. 누르면 크게 볼 수 있습니다.</figcaption></figure>
+<p>버린 아이디어도 있었습니다. 초반에 저희는 학습을 할 때마다 새싹이 자라는 컨셉을 생각했고, 그렇게 모인 식물들을 볼 수 있는 탭도 만들자는 이야기가 나왔습니다. 하지만 잘못하면 그 탭이 너무 게임처럼 보일 수 있었고, 캐릭터를 적극적으로 활용해 무언가를 키운다는 흐름이 캐릭터를 좋아하는 사람들에겐 호일 수 있지만 누군가에겐 불호일 수도 있다는 생각이 들었습니다. 또한 캐릭터가 다 자라서 다양한 식물들이 되면 사용자에게 어떤 이점이 있는지에 대해서도 답을 내리지 못했습니다. 그래서 캐릭터가 자라는 대신, 학습을 다 하지 못했을 때 까다로운 캐릭터의 기분과 행동이 변하고 재밌는 말을 건네는 방식으로 바꾸었습니다.</p>
+<p>저는 팀의 리더로서 전체 진행과 계획을 맡고, 캐릭터와 정보 구조를 담당했습니다. 그리고 <b class="k">피그마 시안에서 멈추지 않고, 실제로 작동하는 웹 프로토타입을 만들어 배포했습니다.</b> 첫 멘토링에서 완성품보다 핵심 아이디어를 실제 사용자로 빠르게 검증하라는 말을 들었는데, 저희 앱의 핵심은 내가 쓴 답에 AI 피드백이 돌아오는 것이라 그림만으로는 검증할 수 없었기 때문입니다.</p>
+<p>팀원들이 만든 홈, 학습, MY 화면 시안과 문제 세트를 Claude와 함께 하나의 웹 프로토타입으로 묶었고, 캐릭터 시트에서 열세 가지 표정을 잘라 정답, 오답, 대충 쓴 답 같은 상황마다 넣었습니다. 학습자가 쓴 답을 AI가 읽고 싹수의 말투로 피드백하도록 연결한 뒤, <b class="k">깃허브와 Vercel로 배포해 링크만 있으면 누구나 써볼 수 있게 했습니다.</b> 이후 팀원들을 저장소에 초대해 각자 수정할 수 있게 했습니다.</p>
+<p>이후에 유저 테스트에서 두 가지 문제가 보여, 그 부분들을 다시 디자인했습니다.</p>
+<p>첫 번째는 싹수의 말풍선이 눈에 띄지 않는다는 것이었습니다. 캐릭터 옆 작은 말풍선 안에 문제가 들어 있어서, 그것이 풀어야 할 문제인지 캐릭터의 대사인지 구분되지 않았습니다. 그래서 말풍선을 화면 폭 전체를 쓰는 카드로 바꾸고, 맨 위에 '싹수의 질문'이라는 글을 넣었습니다. 흰 박스뿐인 화면에서 이 카드에만 민트색을 넣어 가장 먼저 눈에 들어오게 했습니다. 문장도 둘로 나누어 상황 설명은 크고 굵게, 실제 질문은 그 아래에 따로 보여주었습니다.</p>
+<p>두 번째는 답을 쓰는 칸의 도움말이었습니다. 처음에는 큰 입력칸 하나에 쓰는 방법을 회색 글씨로 넣었는데, 글을 쓰기 시작하면 사라져서 사용자들이 쓰는 도중에 무엇을 써야 하는지 잊어버리는 모습을 발견하였습니다. 항목을 쓰면 칩이 켜지는 방식도 검토했지만, AI가 항목이 들어갔는지를 잘못 판단할 때가 있어 쓰지 않았습니다. 대신 입력칸을 "어디가 문제야?", "어떤 원칙 때문이야?", "그래서 사용자는?" 세 개의 질문으로 나누었습니다. 질문이 칸 위에 적혀 있어 글을 써도 사라지지 않습니다. 칸마다 왼쪽에 F, P, C 표시를 두고, 칸을 모두 채우면 내용을 한 문장으로 이어 붙여 채점합니다. 칸을 채우는 것만으로 저희의 채점 기준인 FPC의 순서를 따라가게 되는 구조로 변경하게 되었습니다.</p>
+<p>이 프로젝트에서 처음으로 UX적인 사고를 많이 했고, 사용자를 정말 많이 생각했던 것 같습니다. <b class="k">버튼 하나에 색을 넣을 때도 키 컬러를 무작정 넣는 것이 아니라, 그 페이지와 박스 안에서의 위계를 생각하면서 디자인했습니다.</b> UX에 대한 흥미가 커졌던 경험이 되었습니다.</p>
+<dl class="meta end"><div><dt>성격</dt><dd>The Answer 학회 팀 프로젝트. 학회가 받아온 HUSS 디자인 사업으로 진행</dd></div><div><dt>팀</dt><dd>ANSTAR, 4명 (리더, PM, 서기, 퍼실리테이터)</dd></div><div><dt>역할</dt><dd>팀 리더. 전체 진행과 계획, 캐릭터와 정보 구조, 웹 프로토타입 제작과 배포, UT 수정 등</dd></div><div><dt>대상</dt><dd>기본 UX 용어는 알지만 실전에 적용하기 어려운 학습자</dd></div><div><dt>기간</dt><dd>2026년 10월 ~ 12월 13일 최종 발표 예정</dd></div><div><dt>링크</dt><dd><a href="https://seedo-ashy.vercel.app">seedo-ashy.vercel.app</a></dd></div></dl></div>
+</div>
+</section>
+<footer id="next">
+<div class="ch-head">
+<span class="num"><i class="orb o6"></i>Chapter 6</span>
+<h2>Apple Developer Academy</h2>
+<p class="when">What's next</p>
+</div>
+<div class="ch-body">
+<div class="prose">
+<p class="lead">러너가 되면 제대로 된 리서치부터 명확한 페르소나까지, 기획을 하나하나 꼼꼼히 해보며 사용자에게 알맞은 앱을 만들어보고 싶습니다.</p>
+<p>애플 디벨로퍼 아카데미를 소개하는 세션에 간 것이 결정적인 계기였습니다. 당시 저는 앱 기획, 개발, 디자인을 하는 학회에 속해 있었는데, 그곳에서 들은 진행 방식은 저희가 만들던 것과 결이 달랐습니다. 처음부터 차근차근 기획과 디자인, 개발을 단계별로 꼼꼼히 공부하고 깊은 지식을 쌓아 앱을 제작하는 애플 디벨로퍼 아카데미를 보며, <b class="k">제가 찾던 곳이라는 느낌이 들었습니다.</b></p>
+<p>소다 학회는 디자인 스프린트로 짧은 기간에 앱을 완성한 뒤에 이어서 디벨롭하는 방식이라, 처음부터 깊게 기획할 기회가 드물었습니다. 여러 앱을 만들었지만 <b class="k">기획을 꼼꼼히 쌓아 올리는 법은 배우지 못했다는 아쉬움이 남았고</b>, 그래서 UX/UI 학회에 들어가 스터디를 하고 부학회장을 맡으며 그 공백을 메우려 했습니다. 그럼에도 학업과 병행하는 구조에서는 제가 원하는 만큼 시간을 쏟기 어려웠습니다.</p>
+<p>돌아보면 지금까지는 내실을 다지기보다는 프로젝트를 많이 해온 것 같습니다. 그래서 아카데미에서는 내실을 다지는 과정을 더 밟고 싶습니다. 러너가 되면 제대로 된 리서치부터 명확한 페르소나까지, <b class="k">기획을 하나하나 꼼꼼히 해보며 사용자에게 알맞은 앱을 만들어보고 싶습니다.</b> 또 다양한 연령대의 러너들과 함께 활동하며, 그분들의 경험을 들으며 지식뿐만 아니라 삶에 대한 깨달음까지 얻고 싶습니다.</p>
+</div>
+</div>
+</footer>
+
+
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var targets=document.querySelectorAll('.reveal,.reveal-group');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:0.35});
+    targets.forEach(function(t){io.observe(t);});
+  }else{targets.forEach(function(t){t.classList.add('in');});}
+  /* 설명 글: 스크롤 위치에 바로 맞춰 밝기가 정해진다. 화면 가운데 근처에서는 완전히 보이고, 멀어질수록 흐려진다 */
+  var fades=document.querySelectorAll('.fade-io');
+  function place(){
+    var vh=window.innerHeight;
+    fades.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      var d=Math.abs((r.top+r.height/2)-vh/2)/vh;   /* 0이면 정중앙 */
+      var o=d<=0.2?1:Math.max(0,1-(d-0.2)/0.22);
+      el.style.setProperty('--o',o.toFixed(3));
+    });
+  }
+  window.addEventListener('scroll',place,{passive:true});
+  window.addEventListener('scroll',function(){document.documentElement.classList.toggle('scrolled',window.scrollY>60);},{passive:true});
+  window.addEventListener('resize',place);
+  place();
+  window.addEventListener('beforeprint',function(){targets.forEach(function(t){t.classList.add('in');});});
+})();
+(function(){
+  var g=document.getElementById('glow');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var x=0,y=0,tx=0,ty=0,on=false,left=[];
+  window.addEventListener('pointermove',function(e){
+    tx=e.clientX;ty=e.clientY;
+    if(!on){on=true;x=tx;y=ty;g.style.opacity=1;}
+  });
+  document.addEventListener('pointerleave',function(){on=false;g.style.opacity=0;});
+  function tick(){
+    var k=reduce?1:0.14;
+    x+=(tx-x)*k;y+=(ty-y)*k;
+    g.style.transform='translate('+(x-85)+'px,'+(y-85)+'px)';
+    requestAnimationFrame(tick);
+  }
+  tick();
+  function add(cls,cx,cy){
+    var s=document.createElement('span');
+    s.className=cls;s.style.left=cx+'px';s.style.top=cy+'px';
+    document.body.appendChild(s);return s;
+  }
+  window.addEventListener('pointerdown',function(e){
+    if(e.target.closest&&e.target.closest('a,.editbar,.editpanel'))return;
+    if(document.documentElement.classList.contains('editing'))return;
+    /* 클릭한 자리에 작은 별이 남는다 */
+    var d=add('left-star',e.pageX,e.pageY);
+    left.push(d);if(left.length>60){left.shift().remove();}
+    if(reduce)return;
+    var s=add('star',e.clientX,e.clientY);
+    s.appendChild(document.createElement('i'));
+    s.addEventListener('animationend',function(){s.remove();});
+    for(var i=0;i<7;i++){
+      (function(){
+        var a=Math.random()*Math.PI*2,r=28+Math.random()*52;
+        var p=add('spark',e.clientX,e.clientY);
+        p.style.setProperty('--dx',Math.cos(a)*r+'px');
+        p.style.setProperty('--dy',Math.sin(a)*r+'px');
+        p.style.animationDuration=(0.6+Math.random()*0.5)+'s';
+        p.addEventListener('animationend',function(){p.remove();});
+      })();
+    }
+  });
+})();
+</script>
+
+<script>
+/* About me 열고 닫기: 주소 끝의 #about 으로 상태를 정한다 */
+(function(){
+  var about=document.getElementById('about');
+  function sync(){
+    var on=location.hash==='#about';
+    document.body.classList.toggle('show-about',on);
+    about.setAttribute('aria-hidden',on?'false':'true');
+    if(on){about.scrollTop=0;}
+  }
+  window.addEventListener('hashchange',sync);
+  about.addEventListener('click',function(e){
+    var a=e.target.closest('a[data-close]'); if(!a) return;
+    e.preventDefault();
+    var to=a.getAttribute('href');
+    history.pushState(null,'',to==='#top'?location.pathname+location.search:to);
+    sync();
+    if(to==='#top'){window.scrollTo({top:0});}
+    else{var t=document.querySelector(to); if(t) t.scrollIntoView({behavior:'smooth'});}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&document.body.classList.contains('show-about')){history.pushState(null,'',location.pathname+location.search);sync();}
+  });
+  sync();
+})();
+</script>
+
+<script>
+/* 챕터 장면이 화면에 들어오면 별이 모이며 나타나고, 옆 별 목록에 지금 챕터를 표시한다 */
+(function(){
+  var heads=[].slice.call(document.querySelectorAll('.chapter > .ch-head, #next > .ch-head'));
+  var secs=[].slice.call(document.querySelectorAll('.chapter, #next'));
+  var rail=document.querySelector('.rail'), links=[].slice.call(rail.querySelectorAll('a'));
+  if(!('IntersectionObserver' in window)){heads.forEach(function(x){x.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.3});
+  heads.forEach(function(x){io.observe(x)});
+  function update(){
+    heads.forEach(function(x){var r=x.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;var p=(innerHeight-r.top)/(innerHeight+r.height);x.style.setProperty('--sp',Math.max(0,Math.min(1,p*1.6)).toFixed(3));});
+    var mid=innerHeight*.45, cur=-1;
+    secs.forEach(function(s,i){var r=s.getBoundingClientRect(); if(r.top<=mid&&r.bottom>mid) cur=i;});
+    rail.classList.toggle('on',cur>=0&&!document.body.classList.contains('show-about'));
+    links.forEach(function(a,i){a.classList.toggle('cur',i===cur)});
+  }
+  addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
+})();
+</script>
+
+</body>
+</html>
