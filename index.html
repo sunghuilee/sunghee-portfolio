@@ -98,6 +98,54 @@ p{margin:0}
 .album img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block}
 .album figcaption{margin-top:10px;font-size:13.5px;color:var(--muted)}
 @media (max-width:700px){.album{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.track{margin:0}
+.track .tv{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e0e0e;border:1px solid rgba(255,255,255,.14);text-decoration:none;transition:border-color .25s,background .25s}
+.track a.tv:hover,.track a.tv:focus-visible{border-color:#fff;background:#161616}
+.track .tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.track .play{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.7);position:relative;transition:transform .3s,background .3s}
+.track .play::after{content:"";position:absolute;left:21px;top:16px;border-left:15px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.track a.tv:hover .play{transform:scale(1.1);background:rgba(255,255,255,.12)}
+.track figcaption{margin-top:12px;display:flex;flex-direction:column;gap:2px;font-size:15.5px}
+.track figcaption b{font-weight:400;color:#fff}
+.track figcaption span{font-size:13.5px;font-weight:300;color:var(--muted)}
+.track.empty .tv{border-style:dashed;background:none}
+@media (max-width:700px){.tracks{grid-template-columns:1fr}}
+
+/* About me: 틀에 덜 갇힌 배치 */
+.about-block{--out:clamp(0px,8vw,115px)}
+.tracks{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 calc(var(--out)*-1);padding-bottom:34px}
+.tracks .track:nth-child(even){transform:translateY(32px)}
+.track figcaption{flex-direction:row;gap:8px;align-items:baseline}
+.album.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin:0 calc(var(--out)*-1)}
+.album.cols .col{display:flex;flex-direction:column;gap:18px}
+.album.cols .col.down{margin-top:32px}
+.album.cols figure{margin:0}
+.album.cols .ph,.album.cols img{width:100%;height:auto;border-radius:4px}
+.album.cols img{display:block;object-fit:cover;outline:1px solid rgba(255,255,255,.12);outline-offset:-1px}
+.album.cols .wide .ph,.album.cols .wide img{aspect-ratio:4/3}
+.album.cols .tall .ph,.album.cols .tall img{aspect-ratio:4/5}
+.album.cols .sq .ph,.album.cols .sq img{aspect-ratio:1/1}
+.album.cols .pano img{aspect-ratio:1050/486}
+.album.reel{display:block;overflow-x:auto;margin:0 calc(var(--out)*-1);padding:2px 0 16px;scrollbar-color:rgba(255,255,255,.35) transparent;--rh:clamp(340px,54vh,500px)}
+.album.reel .rows{display:flex;gap:14px;width:max-content}
+.album.reel .mod{flex:0 0 auto;height:var(--rh);width:calc(var(--rh)*var(--w));display:flex;flex-direction:column;gap:14px}
+.album.reel .pair{display:flex;gap:14px;min-height:0}
+.album.reel img{min-height:0;min-width:0;width:100%;height:auto;object-fit:cover;border-radius:4px;display:block;outline:1px solid rgba(255,255,255,.12);outline-offset:-1px}
+.album.reel .pair img{height:100%}
+.album.reel img{cursor:zoom-in;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+@media (hover:hover){.album.reel .rows:hover img{opacity:.42;filter:saturate(.7)}.album.reel .rows img:hover{opacity:1;filter:none;transform:scale(1.03);position:relative;z-index:2}}
+.js .album.reel:not(.in) img{opacity:0}
+.album.reel.in img{animation:phIn .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes phIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.lightbox{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease;cursor:zoom-out}
+.lightbox.on{opacity:1;pointer-events:auto}
+.lightbox img{max-width:92vw;max-height:90vh;border-radius:4px;transform:scale(.96);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.lightbox.on img{transform:none}
+@media (prefers-reduced-motion:reduce){.album.reel img,.lightbox,.lightbox img{transition:none}.album.reel.in img{animation:none}}
+@media print{.album.reel{overflow:visible}.album.reel .rows{width:auto;flex-wrap:wrap}}
+@media (max-width:760px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.album.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.album.cols .col:last-child{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.album.cols .col:last-child .pano{grid-column:1 / -1}}
+@media print{.tracks .track:nth-child(even){transform:none}}
 /* About me: 첫 화면 위로 열리는 화면 */
 .about{position:fixed;inset:0;z-index:40;background:#000;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
 .about .sky{left:0;position:fixed}
@@ -395,21 +443,37 @@ footer{padding:120px 0 150px;border-top:1px solid var(--line);display:flex;flex-
     </dl>
     <div class="about-block">
       <h3>좋아하는 음악</h3>
-      <ul class="music">
-        <li><span class="about-fill">채울 곳: 곡 제목 — 아티스트</span></li>
-        <li><span class="about-fill">채울 곳: 곡 제목 — 아티스트</span></li>
-        <li><span class="about-fill">채울 곳: 곡 제목 — 아티스트</span></li>
-      </ul>
+      <div class="tracks">
+        <figure class="track" data-title="Ariel" data-artist="검정치마" data-yt="">
+          <a class="tv" href="https://www.youtube.com/results?search_query=%EA%B2%80%EC%A0%95%EC%B9%98%EB%A7%88+Ariel" target="_blank" rel="noopener" aria-label="검정치마 Ariel 유튜브에서 듣기"><span class="play" aria-hidden="true"></span></a>
+          <figcaption><b>Ariel</b><span>검정치마</span></figcaption>
+        </figure>
+        <figure class="track empty"><div class="tv"><span class="about-fill sm">곡 추가</span></div><figcaption><b>곡 제목</b><span>아티스트</span></figcaption></figure>
+        <figure class="track empty"><div class="tv"><span class="about-fill sm">곡 추가</span></div><figcaption><b>곡 제목</b><span>아티스트</span></figcaption></figure>
+        <figure class="track empty"><div class="tv"><span class="about-fill sm">곡 추가</span></div><figcaption><b>곡 제목</b><span>아티스트</span></figcaption></figure>
+      </div>
     </div>
     <div class="about-block">
       <h3>좋아하는 순간들</h3>
-      <div class="album">
-        <figure><div class="ph"><span class="about-fill sm">사진</span></div><figcaption>채울 곳: 짧은 설명</figcaption></figure>
-        <figure><div class="ph"><span class="about-fill sm">사진</span></div><figcaption>채울 곳: 짧은 설명</figcaption></figure>
-        <figure><div class="ph"><span class="about-fill sm">사진</span></div><figcaption>채울 곳: 짧은 설명</figcaption></figure>
-        <figure><div class="ph"><span class="about-fill sm">사진</span></div><figcaption>채울 곳: 짧은 설명</figcaption></figure>
-        <figure><div class="ph"><span class="about-fill sm">사진</span></div><figcaption>채울 곳: 짧은 설명</figcaption></figure>
-        <figure><div class="ph"><span class="about-fill sm">사진</span></div><figcaption>채울 곳: 짧은 설명</figcaption></figure>
+      <div class="album reel" tabindex="0" aria-label="좋아하는 순간들 사진첩, 옆으로 넘겨 볼 수 있습니다">
+        <div class="rows">
+        <div class="mod" style="--w:0.74"><img alt="식당에서 웃고 있는 모습" src="me-laugh.jpg" style="flex:1 1 0;object-position:50% 35%"/></div>
+        <div class="mod" style="--w:0.62"><img alt="숯불에 고기를 굽는 모습" src="me-bbq.jpg" style="flex:55 1 0"/><img alt="해 질 무렵의 잔디밭과 하늘" src="me-field.jpg" style="flex:45 1 0"/></div>
+        <div class="mod" style="--w:0.78"><div class="pair" style="flex:42 1 0"><img alt="어릴 때 사진" src="me-kid1.jpg" style="flex:1 1 0"/><img alt="어릴 때 차에서 잠든 사진" src="me-kid2.jpg" style="flex:1 1 0"/></div><img alt="복도 거울 앞에서 찍은 사진" src="me-mirror.jpg" style="flex:58 1 0;object-position:25% 35%"/></div>
+        <div class="mod" style="--w:0.5"><img alt="별이 가득한 밤하늘" src="me-stars.jpg" style="flex:1 1 0"/></div>
+        <div class="mod" style="--w:0.6"><img alt="산책 중에 만난 강아지 두 마리" src="me-dogs.jpg" style="flex:40 1 0"/><img alt="야외 자리에서 커피를 두고 책을 읽는 모습" src="me-book.jpg" style="flex:60 1 0;object-position:50% 45%"/></div>
+        <div class="mod" style="--w:0.52"><img alt="엘리베이터 거울 앞에서 찍은 사진" src="me-elev.jpg" style="flex:1 1 0;object-position:50% 48%"/></div>
+        <div class="mod" style="--w:0.66"><img alt="과자 상자에 붙어 있던 손편지 쪽지" src="me-note.jpg" style="flex:45 1 0"/><img alt="강아지들에게 둘러싸인 모습" src="me-cafe.jpg" style="flex:55 1 0;object-position:50% 80%"/></div>
+        <div class="mod" style="--w:0.8"><img alt="셀카" src="me-selfie.jpg" style="flex:58 1 0"/><div class="pair" style="flex:42 1 0"><img alt="담요를 덮고 자는 강아지" src="me-puppy.jpg" style="flex:1 1 0;object-position:40% 45%"/><img alt="포토부스에서 찍은 사진" src="me-booth.jpg" style="flex:1 1 0;object-position:50% 45%"/></div></div>
+        <div class="mod" style="--w:0.7"><img alt="무화과와 요거트 한 그릇" src="me-fig.jpg" style="flex:1 1 0;object-position:50% 62%"/></div>
+        <div class="mod" style="--w:0.6"><img alt="이름표가 붙은 쿠키 봉지" src="me-cookie.jpg" style="flex:60 1 0;object-position:50% 38%"/><img alt="잔잔한 바다와 모래사장" src="me-sea.jpg" style="flex:40 1 0"/></div>
+        <div class="mod" style="--w:0.72"><img alt="가까이에서 찍은 강아지 얼굴" src="me-dogface.jpg" style="flex:1 1 0"/></div>
+        <div class="mod" style="--w:0.9"><img alt="밤 모래사장에 깔아둔 돗자리" src="me-beach.jpg" style="flex:58 1 0"/><img alt="친구와 찍은 사진" src="me-booth2.jpg" style="flex:42 1 0"/></div>
+        </div>
+      </div>
+      </div>
+      </div>
+      </div>
       </div>
     </div>
   </div>
@@ -705,6 +769,39 @@ footer{padding:120px 0 150px;border-top:1px solid var(--line);display:flex;flex-
     links.forEach(function(a,i){a.classList.toggle('cur',i===cur)});
   }
   addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
+})();
+</script>
+
+<script>
+/* 음악: 유튜브 영상 번호(data-yt)가 있으면 그 자리에 플레이어를 넣는다 */
+(function(){
+  [].forEach.call(document.querySelectorAll('.track[data-yt]'),function(t){
+    var id=t.getAttribute('data-yt'); if(!/^[\w-]{11}$/.test(id)) return;
+    var tv=t.querySelector('.tv'), box=document.createElement('div'); box.className='tv';
+    var f=document.createElement('iframe'); f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
+    f.title=(t.getAttribute('data-artist')||'')+' '+(t.getAttribute('data-title')||''); f.loading='lazy';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen=true;
+    box.appendChild(f); tv.parentNode.replaceChild(box,tv);
+  });
+})();
+</script>
+<script>
+(function(){
+  var reel=document.querySelector('.album.reel'); if(!reel) return;
+  var imgs=reel.querySelectorAll('img');
+  imgs.forEach(function(im,i){im.style.setProperty('--i',i);});
+  var tick=setInterval(check,300);
+  function check(){
+    var r=reel.getBoundingClientRect();
+    if(r.width>0&&r.top<window.innerHeight*.88&&r.bottom>0){reel.classList.add('in');clearInterval(tick);document.removeEventListener('scroll',check,true);}
+  }
+  document.addEventListener('scroll',check,true); check();
+  var lb=document.createElement('div'); lb.className='lightbox'; lb.setAttribute('aria-hidden','true');
+  var big=document.createElement('img'); big.alt=''; lb.appendChild(big); document.body.appendChild(lb);
+  function close(){lb.classList.remove('on');}
+  reel.addEventListener('click',function(e){var t=e.target; if(t.tagName==='IMG'){big.src=t.src; big.alt=t.alt; lb.classList.add('on');}});
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
 })();
 </script>
 
