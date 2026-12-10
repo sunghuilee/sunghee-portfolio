@@ -114,6 +114,7 @@ p{margin:0}
 
 /* About me: 틀에 덜 갇힌 배치 */
 .about-block{--out:clamp(0px,8vw,115px)}
+.about-block h3{margin-left:calc(var(--out)*-1)}
 .tracks{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 calc(var(--out)*-1);padding-bottom:34px}
 .tracks .track:nth-child(even){transform:translateY(32px)}
 .track figcaption{flex-direction:row;gap:8px;align-items:baseline}
@@ -128,9 +129,11 @@ p{margin:0}
 .album.cols .sq .ph,.album.cols .sq img{aspect-ratio:1/1}
 .album.cols .pano img{aspect-ratio:1050/486}
 .album.reel{display:block;overflow-x:auto;margin:0 calc(var(--out)*-1);padding:2px 0 16px;scrollbar-color:rgba(255,255,255,.35) transparent;--rh:clamp(340px,54vh,500px)}
-.album.reel .rows{display:flex;gap:14px;width:max-content}
-.album.reel .mod{flex:0 0 auto;height:var(--rh);width:calc(var(--rh)*var(--w));display:flex;flex-direction:column;gap:14px}
+.album.reel .rows{display:flex;gap:14px;width:max-content;align-items:flex-start}
+.album.reel .mod{flex:0 0 auto;height:calc(var(--rh)*var(--hh,1));margin-top:var(--dy,0px);width:calc(var(--rh)*var(--w));display:flex;flex-direction:column;gap:14px}
 .album.reel .pair{display:flex;gap:14px;min-height:0}
+.album.reel .mod:nth-child(3n+2){--dy:44px;--hh:.9}
+.album.reel .mod:nth-child(3n){--dy:18px;--hh:.8}
 .album.reel img{min-height:0;min-width:0;width:100%;height:auto;object-fit:cover;border-radius:4px;display:block;outline:1px solid rgba(255,255,255,.12);outline-offset:-1px}
 .album.reel .pair img{height:100%}
 .album.reel img{cursor:zoom-in;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1),filter .35s ease}
@@ -422,63 +425,9 @@ footer{padding:120px 0 150px;border-top:1px solid var(--line);display:flex;flex-
 <section class="land land-name">
   <p class="label">Apple Developer Academy</p>
   <h1>Sunghee<br>Lee</h1>
-  <nav class="doors" aria-label="둘러보기">
-    <a class="door door-about" href="#about" aria-describedby="about-hint"><i class="orb o6" aria-hidden="true"></i><span>About me</span></a>
-    <a class="door" href="#journey"><i class="orb o6" aria-hidden="true"></i><span>My journey</span></a>
-  </nav>
-  <p class="door-hint" id="about-hint">포트폴리오 외의 제 소개와 아카이빙 공간입니다! 여유 시간이 되신다면 봐주세요!</p>
   <span class="sky" aria-hidden="true"><i></i><i></i></span>
   <!-- 잠시 뺌: <span class="cue" aria-hidden="true"><span>Scroll</span><i></i></span> -->
 </section>
-
-
-<section class="about" id="about" aria-label="About me" aria-hidden="true">
-  <span class="sky" aria-hidden="true"><i></i><i></i></span>
-  <div class="about-in">
-    <p class="about-top"><a href="#top" data-close>Sunghee Lee</a><a href="#journey" data-close>My journey</a></p>
-    <h2>About me</h2>
-    <dl class="about-facts">
-      <div><dt>학교</dt><dd>한동대학교 제품디자인 · AI융합 2학년</dd></div>
-      <div><dt>나이</dt><dd>21살</dd></div>
-    </dl>
-    <div class="about-block">
-      <h3>좋아하는 음악</h3>
-      <div class="tracks">
-        <figure class="track" data-title="Ariel" data-artist="검정치마" data-yt="">
-          <a class="tv" href="https://www.youtube.com/results?search_query=%EA%B2%80%EC%A0%95%EC%B9%98%EB%A7%88+Ariel" target="_blank" rel="noopener" aria-label="검정치마 Ariel 유튜브에서 듣기"><span class="play" aria-hidden="true"></span></a>
-          <figcaption><b>Ariel</b><span>검정치마</span></figcaption>
-        </figure>
-        <figure class="track empty"><div class="tv"><span class="about-fill sm">곡 추가</span></div><figcaption><b>곡 제목</b><span>아티스트</span></figcaption></figure>
-        <figure class="track empty"><div class="tv"><span class="about-fill sm">곡 추가</span></div><figcaption><b>곡 제목</b><span>아티스트</span></figcaption></figure>
-        <figure class="track empty"><div class="tv"><span class="about-fill sm">곡 추가</span></div><figcaption><b>곡 제목</b><span>아티스트</span></figcaption></figure>
-      </div>
-    </div>
-    <div class="about-block">
-      <h3>좋아하는 순간들</h3>
-      <div class="album reel" tabindex="0" aria-label="좋아하는 순간들 사진첩, 옆으로 넘겨 볼 수 있습니다">
-        <div class="rows">
-        <div class="mod" style="--w:0.74"><img alt="식당에서 웃고 있는 모습" src="me-laugh.jpg" style="flex:1 1 0;object-position:50% 35%"/></div>
-        <div class="mod" style="--w:0.62"><img alt="숯불에 고기를 굽는 모습" src="me-bbq.jpg" style="flex:55 1 0"/><img alt="해 질 무렵의 잔디밭과 하늘" src="me-field.jpg" style="flex:45 1 0"/></div>
-        <div class="mod" style="--w:0.78"><div class="pair" style="flex:42 1 0"><img alt="어릴 때 사진" src="me-kid1.jpg" style="flex:1 1 0"/><img alt="어릴 때 차에서 잠든 사진" src="me-kid2.jpg" style="flex:1 1 0"/></div><img alt="복도 거울 앞에서 찍은 사진" src="me-mirror.jpg" style="flex:58 1 0;object-position:25% 35%"/></div>
-        <div class="mod" style="--w:0.5"><img alt="별이 가득한 밤하늘" src="me-stars.jpg" style="flex:1 1 0"/></div>
-        <div class="mod" style="--w:0.6"><img alt="산책 중에 만난 강아지 두 마리" src="me-dogs.jpg" style="flex:40 1 0"/><img alt="야외 자리에서 커피를 두고 책을 읽는 모습" src="me-book.jpg" style="flex:60 1 0;object-position:50% 45%"/></div>
-        <div class="mod" style="--w:0.52"><img alt="엘리베이터 거울 앞에서 찍은 사진" src="me-elev.jpg" style="flex:1 1 0;object-position:50% 48%"/></div>
-        <div class="mod" style="--w:0.66"><img alt="과자 상자에 붙어 있던 손편지 쪽지" src="me-note.jpg" style="flex:45 1 0"/><img alt="강아지들에게 둘러싸인 모습" src="me-cafe.jpg" style="flex:55 1 0;object-position:50% 80%"/></div>
-        <div class="mod" style="--w:0.8"><img alt="셀카" src="me-selfie.jpg" style="flex:58 1 0"/><div class="pair" style="flex:42 1 0"><img alt="담요를 덮고 자는 강아지" src="me-puppy.jpg" style="flex:1 1 0;object-position:40% 45%"/><img alt="포토부스에서 찍은 사진" src="me-booth.jpg" style="flex:1 1 0;object-position:50% 45%"/></div></div>
-        <div class="mod" style="--w:0.7"><img alt="무화과와 요거트 한 그릇" src="me-fig.jpg" style="flex:1 1 0;object-position:50% 62%"/></div>
-        <div class="mod" style="--w:0.6"><img alt="이름표가 붙은 쿠키 봉지" src="me-cookie.jpg" style="flex:60 1 0;object-position:50% 38%"/><img alt="잔잔한 바다와 모래사장" src="me-sea.jpg" style="flex:40 1 0"/></div>
-        <div class="mod" style="--w:0.72"><img alt="가까이에서 찍은 강아지 얼굴" src="me-dogface.jpg" style="flex:1 1 0"/></div>
-        <div class="mod" style="--w:0.9"><img alt="밤 모래사장에 깔아둔 돗자리" src="me-beach.jpg" style="flex:58 1 0"/><img alt="친구와 찍은 사진" src="me-booth2.jpg" style="flex:42 1 0"/></div>
-        </div>
-      </div>
-      </div>
-      </div>
-      </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="land land-about" id="journey">
   <p class="fade-io"><span class="line">별은 형태 없는 구름으로 시작해, 오랜 시간 뭉치고 눌리며 뜨거워지다가, 어느 순간 스스로 빛나기 시작합니다.</span><span class="line">제 여정도 그 과정과 닮아 있기에, 제 이야기를 아래 챕터들에 담았습니다.</span></p>
 </section>
